@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js + MSW Demo
 
-## Getting Started
+このプロジェクトは Next.js (App Router) で Mock Service Worker (MSW) を使う最小デモです。
 
-First, run the development server:
+## 何をしているか
+
+- `instrumentation-client.ts` で開発時に MSW worker を起動
+- `app/page.tsx` から `http://localhost:8080/profile` を `fetch`
+- `mocks/handlers.ts` がそのリクエストをブラウザでモックしてレスポンスを返却
+
+## セットアップ
+
+```bash
+npm install
+```
+
+## 開発サーバ起動
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで http://localhost:3000 を開くと、モックされたプロフィール情報が表示されます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## モックの ON/OFF
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+開発時はデフォルトで MSW が有効です。
 
-## Learn More
+`.env.local` に次を設定すると無効化できます。
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+NEXT_PUBLIC_API_MOCKING=disabled
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 主なファイル
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `instrumentation-client.ts`: クライアント起動前に MSW を初期化
+- `mocks/browser.ts`: `setupWorker` を作成
+- `mocks/handlers.ts`: モック API の定義
+- `public/mockServiceWorker.js`: MSW の service worker 本体
